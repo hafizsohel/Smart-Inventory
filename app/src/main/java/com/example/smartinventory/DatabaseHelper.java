@@ -89,4 +89,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         }
         return 0;
     }
+
+    public void updateQty(String id, String qty) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put("quantity", qty);
+
+        db.update("product", values, "id=?", new String[]{id});
+    }
 }

@@ -5,7 +5,6 @@
 
     <data />
 
-    <!-- ROOT -->
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:id="@+id/coordinatorRoot"
         android:layout_width="match_parent"
@@ -25,7 +24,7 @@
                 android:layout_height="wrap_content"
                 android:padding="16dp">
 
-                <!-- LOGO -->
+
                 <ImageView
                     android:id="@+id/logo"
                     android:layout_width="32dp"
@@ -36,7 +35,7 @@
                     app:layout_constraintTop_toTopOf="parent"
                     app:tint="#2D5A27" />
 
-                <!-- TITLE -->
+
                 <TextView
                     android:id="@+id/title"
                     android:layout_width="0dp"
@@ -47,17 +46,16 @@
                     android:maxLines="1"
                     android:text="Smart Inventory"
                     android:textColor="#333333"
-
-                    android:textSize="18sp"
+                    android:textSize="24sp"
                     android:textStyle="bold"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toStartOf="@id/btnDownload"
+                    app:layout_constraintEnd_toStartOf="@id/btnDownloadPdf"
                     app:layout_constraintStart_toEndOf="@id/logo"
                     app:layout_constraintTop_toTopOf="parent" />
 
-                <!-- DOWNLOAD BUTTON -->
+
                 <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnDownload"
+                    android:id="@+id/btnDownloadPdf"
                     android:layout_width="wrap_content"
                     android:layout_height="36dp"
                     android:text="Report"
@@ -74,7 +72,6 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
         </com.google.android.material.appbar.AppBarLayout>
-        <!-- ================= CONTENT ================= -->
         <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -85,25 +82,23 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:padding="16dp"
-                android:paddingBottom="140dp"> <!-- 🔥 overlap fix -->
+                android:paddingBottom="140dp">
 
-                <!-- TITLE -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Inventory Dashboard"
+                    android:text="Dashboard"
                     android:textColor="#1A1A1A"
-                    android:textSize="22sp"
+                    android:layout_marginStart="8dp"
+                    android:textSize="20sp"
                     android:textStyle="bold" />
 
-                <!-- GRID -->
                 <GridLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:columnCount="2">
 
-                    <!-- TOTAL PRODUCTS -->
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -136,7 +131,6 @@
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
-                    <!-- TOTAL VALUE -->
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -169,7 +163,6 @@
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
-                    <!-- 🔥 LOW STOCK -->
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -202,7 +195,6 @@
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
-                    <!-- 🔥 OUT OF STOCK -->
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -237,7 +229,6 @@
 
                 </GridLayout>
 
-                <!-- SEARCH -->
                 <EditText
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
@@ -248,11 +239,11 @@
                     android:hint="Search items..."
                     android:paddingStart="15dp" />
 
-                <!-- LIST -->
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
+                    android:layout_marginStart="8dp"
                     android:text="Product List"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -266,7 +257,6 @@
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
 
-        <!-- ================= FAB ================= -->
         <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
             android:id="@+id/btnFabAdd"
             android:layout_width="wrap_content"

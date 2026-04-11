@@ -1,14 +1,17 @@
 package com.example.smartinventory;
 
 import android.content.Context;
+import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
-
+import android.widget.Toast;
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.RecyclerView;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -33,25 +36,54 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
     @Override
     public void onBindViewHolder(@NonNull ProductAdapter.ViewHolder holder, int position) {
         HashMap<String ,String > map = arrayList.get(position);
-        holder.tvName.setText(map.get("name"));
-        holder.tvPrice.setText(map.get("quantity"));
-        holder.tvQty.setText(map.get("price"));
+        holder.tvName.setText("Name: "+map.get("name"));
+        holder.tvQty.setText("Qty: "+map.get("quantity"));
+        holder.tvPrice.setText("Price: "+map.get("price"));
 
-        /*String status = map.get("status");
-        holder.tvStatus.setText(status);
+        int qty = Integer.parseInt(map.get("quantity"));
+        if (qty == 0) {
+            holder.tvStatus.setText("Out of Stock");
+            holder.tvStatus.setBackgroundColor(android.graphics.Color.RED);
+            holder.tvStatus.setTextColor(android.graphics.Color.WHITE);
+        }
 
-        switch (status) {
-            case "High":
-                holder.tvStatus.setBackgroundColor();
-                break;
-            case "Medium":
-                holder.tvStatus.setChipBackgroundColorResource(R.color.yellow);
-                break;
-            case "Low":
-                holder.tvStatus.setChipBackgroundColorResource(R.color.green);
-                break;
-        }*/
+        holder.itemView.setOnClickListener(view -> {
+            int pos = holder.getAdapterPosition();
+            if (pos == RecyclerView.NO_POSITION) return;
 
+            View dialogView = LayoutInflater.from(context)
+                    .inflate(R.layout.dialog_edit, null);
+            TextView tvProductName = dialogView.findViewById(R.id.tvProductName);
+            EditText etQuantity = dialogView.findViewById(R.id.etQuantity);
+            Button btnUpdate = dialogView.findViewById(R.id.btnUpdateQty);
+            Button btnCancel = dialogView.findViewById(R.id.btnCancel);
+
+            tvProductName.setText("Product Name: "+map.get("name"));
+            etQuantity.setText(map.get("quantity"));
+            AlertDialog dialog = new AlertDialog.Builder(context)
+                    .setView(dialogView)
+                    .create();
+
+            // update
+            btnUpdate.setOnClickListener(v -> {
+                String newQty = etQuantity.getText().toString().trim();
+                if (newQty.isEmpty()) {
+                    etQuantity.setError("Enter quantity");
+                    return;
+                }
+                dbHelper.updateQty(map.get("id"), newQty);
+
+                map.put("quantity", newQty);
+                notifyItemChanged(pos);
+                ((MainActivity) context).updateUI();
+                Toast.makeText(context, "Updated", Toast.LENGTH_SHORT).show();
+                dialog.dismiss();
+            });
+
+            // cancel
+            btnCancel.setOnClickListener(v -> dialog.dismiss());
+            dialog.show();
+        });
     }
 
     @Override
